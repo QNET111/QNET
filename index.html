@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>视频解析播放器</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml" />
+  <meta name="referrer" content="no-referrer" />
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  <!-- 右上角访客信息（来自 /api/info） -->
+  <div id="api-info-badge" class="api-info-badge" style="display: none;" aria-live="polite">
+    <div class="api-info-title">访客信息</div>
+    <div class="api-info-row"><span class="api-info-k">IP</span><span class="api-info-v" id="api-ip">-</span></div>
+    <div class="api-info-row"><span class="api-info-k">归属地</span><span class="api-info-v" id="api-loc">-</span></div>
+    <div class="api-info-row"><span class="api-info-k">天气</span><span class="api-info-v" id="api-weather">-</span></div>
+  </div>
+  <header class="container" id="top">
+    <h1>视频解析播放器</h1>
+    <p class="subtitle">输入任意视频页面链接，自动通过解析服务播放。</p>
+    <nav class="site-nav" aria-label="主导航">
+      <a class="nav-link" href="/">首页</a>
+      <a class="nav-link" href="/rank">排行榜</a>
+      <a class="nav-link" href="/feedback">留言</a>
+      <a class="nav-link" href="/changelog">更新日志</a>
+    </nav>
+  </header>
+
+
+
+
+
+  <main class="container">
+
+    <!-- 广告位区域 -->
+    <section class="card ad-section">
+      <div class="ad-label">广告</div>
+      <div class="ad-content ad-rental">
+        <div class="rental-icon">📢</div>
+
+          <h3>由站长分享的免费资源下载链接：https://pan.quark.cn/s/110100fac8e9
+ 包含破解版七猫小说、酷我音乐、持续更新中</h3>
+
+      </div>
+      <div class="ad-notice">
+        <strong>⚠️ 重要提示:</strong>本站首页此处为<strong>唯一可信广告位</strong>。请勿相信视频播放中暂停画面或嵌入视频源内的任何广告,谨防诈骗!
+      </div>
+    </section>
+
+    <form id="parse-form" class="card" action="/play" method="get">
+      <label for="url">视频链接</label>
+      <div class="input-row">
+        <input type="url" id="url" name="url" placeholder="例如：https://www.iqiyi.com/xxxx 或 https://v.qq.com/xxxx" required />
+        <button type="submit" id="submit-btn">解析并播放</button>
+      </div>
+      <div class="tips">提示：如果是连载剧观看哪集就需要复制哪集的链接。</div>
+    </form>
+
+    <!-- 最近他们在看 -->
+    <section class="card recent-watches-section" id="recent-watches-section" style="display: none;">
+      <h2>🔥 最近他们在看</h2>
+      <div class="recent-watches-list" id="recent-watches-list">
+        <!-- 动态加载观看记录 -->
+      </div>
+    </section>
+
+    <section class="card alt">
+      <h2>支持平台</h2>
+      <div class="platforms">
+        <a class="pill" href="https://v.qq.com/" target="_blank" rel="noopener noreferrer">腾讯视频</a>
+        <a class="pill" href="https://www.iqiyi.com/" target="_blank" rel="noopener noreferrer">爱奇艺</a>
+        <a class="pill" href="https://www.youku.com/" target="_blank" rel="noopener noreferrer">优酷</a>
+        <a class="pill" href="https://www.bilibili.com/" target="_blank" rel="noopener noreferrer">哔哩哔哩</a>
+        <a class="pill" href="https://www.mgtv.com/" target="_blank" rel="noopener noreferrer">芒果TV</a>
+        <a class="pill" href="https://www.le.com/?home" target="_blank" rel="noopener noreferrer">乐视视频</a>
+        
+      </div>
+      
+    </section>
+
+    <!-- 排行榜 / 留言 / 更新日志 已迁移到独立页面 -->
+  </main>
+
+  <footer class="container footer">
+    <div>© <span id="year"></span> 视频解析播放器 · sp.10005.xyz</div>
+  </footer>
+
+  <!-- 弹窗广告 -->
+  <div id="ad-modal" class="modal-mask">
+    <div class="modal-wrapper">
+      <div class="modal-container">
+        <div class="modal-inner">
+          <div class="modal-body">
+            <img src="/static/uploads/popup/popup_1769334935_ea8bbe8f.jpg" alt="广告" />
+            <div class="modal-desc">
+              <p class="desc-title">💚 支持开发者</p>
+              <p class="desc-text">小弟跪谢大哥的打赏
+收到的大部分打赏将用来支持服务器开支 另一部分用于购买搜集收集好用的软件资源存放到夸克网盘中 需要的可以在网站自取</p>
+            </div>
+          </div>
+          <label class="modal-opt" for="popup-dont-show-today">
+            <input type="checkbox" id="popup-dont-show-today" />
+            今日不再弹
+          </label>
+          <button class="modal-close-btn" id="closeModal">确认关闭</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/js/main.js"></script>
+</body>
+</html>
